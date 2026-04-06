@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ari Sipilä Oy</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b0b0b;
+  color:white;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;
+  right:0;
+  padding:20px;
+  z-index:1000;
+}
+.menu-btn{font-size:28px;cursor:pointer;}
+
+.menu{
+  position:fixed;
+  right:-260px;
+  top:0;
+  width:260px;
+  height:100%;
+  background:#111;
+  transition:0.3s;
+  padding:20px;
+}
+.menu a{
+  display:block;
+  margin:15px 0;
+  color:white;
+  text-decoration:none;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1493238792000-8113da705763') center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  animation:zoom 12s infinite alternate;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+}
+.hero-content{
+  position:relative;
+  z-index:1;
+}
+.hero h1{font-size:50px;}
+.hero p{font-size:20px;}
+
+.btn{
+  background:#e60000;
+  padding:12px 25px;
+  border-radius:25px;
+  text-decoration:none;
+  color:white;
+}
+
+/* CAR ANIMATION */
+.car-anim{
+  position:absolute;
+  bottom:30px;
+  left:-200px;
+  font-size:40px;
+  animation:drive 8s linear infinite;
+}
+@keyframes drive{
+  from{left:-200px;}
+  to{left:100%;}
+}
+@keyframes zoom{
+  from{background-size:100%;}
+  to{background-size:110%;}
+}
+
+/* SEARCH */
+.search{
+  padding:40px;
+  text-align:center;
+  background:#111;
+}
+.search select{
+  padding:10px;
+  margin:5px;
+  background:#222;
+  color:white;
+  border:none;
+}
+
+/* CARS */
+.cars{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  padding:40px;
+}
+.car{
+  background:#1a1a1a;
+  width:300px;
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.3s;
+  box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+.car:hover{
+  transform:translateY(-8px) scale(1.02);
+}
+.car img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+/* FINANCE */
+.finance{
+  padding:50px;
+  text-align:center;
+  background:#111;
+}
+.finance input{
+  padding:10px;
+  margin:5px;
+  width:200px;
+  background:#222;
+  border:none;
+  color:white;
+}
+
+/* WHY */
+.why{text-align:center;padding:50px;}
+
+/* REVIEWS */
+.reviews{background:#111;padding:50px;text-align:center;}
+
+/* CONTACT */
+footer{padding:50px;text-align:center;background:#000;}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  padding:15px;
+  border-radius:50%;
+  font-size:22px;
+  color:white;
+  text-decoration:none;
+  box-shadow:0 0 15px rgba(37,211,102,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav>
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+</nav>
+
+<div class="menu" id="menu">
+<a href="#">Koti</a>
+<a href="#autot">Autot</a>
+<a href="#">Motot</a>
+<a href="#">Veneet</a>
+<a href="#yhteys">Yhteystiedot</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-content">
+<h1>Ari Sipilä Oy</h1>
+<p>Yli 40 vuoden kokemus autokaupasta</p>
+<a href="#autot" class="btn">Katso autot</a>
+</div>
+<div class="car-anim">🚗</div>
+</div>
+
+<!-- SEARCH -->
+<div class="search">
+<h2>Hae autoa</h2>
+<select><option>Merkki</option><option>BMW</option><option>Mercedes</option></select>
+<select><option>Vetotapa</option><option>Etuveto</option><option>Neliveto</option></select>
+<select><option>Hinta</option><option>0-10000€</option><option>10000-30000€</option></select>
+</div>
+
+<!-- AUTOT -->
+<div class="cars" id="autot">
+
+<!-- 8 AUTOA -->
+<div class="car"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8"><h3>Mercedes-Benz C</h3></div>
+<div class="car"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a"><h3>Volvo S90</h3></div>
+<div class="car"><img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c"><h3>Dodge Ram</h3></div>
+<div class="car"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d"><h3>BMW 740</h3></div>
+<div class="car"><img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def"><h3>Renault Arkana</h3></div>
+<div class="car"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b"><h3>Jeep Compass</h3></div>
+<div class="car"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d"><h3>Opel Astra</h3></div>
+<div class="car"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763"><h3>Ford Focus</h3></div>
+
+</div>
+
+<div style="text-align:center;">
+<a href="https://arisipila.fi/autot" class="btn">Kaikki autot</a>
+</div>
+
+<!-- RAHOITUS -->
+<div class="finance">
+<h2>Rahoitus</h2>
+<input id="price" placeholder="Auton hinta">
+<input id="down" placeholder="Käsiraha">
+<input id="months" placeholder="Kuukaudet">
+<br>
+<button onclick="calc()">Laske</button>
+<p id="result"></p>
+<p>Rahoitus onnistuu: OP, Santander, Nordea</p>
+</div>
+
+<!-- WHY -->
+<div class="why">
+<h2>Miksi meiltä?</h2>
+<p>✔ 40 vuoden kokemus</p>
+<p>✔ Luotettava autokauppa</p>
+<p>✔ Rahoitus helposti</p>
+<p>✔ Nopea palvelu</p>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews">
+<h2>Asiakaspalautteet</h2>
+<p>⭐⭐⭐⭐⭐ "Huippu palvelu!" – Mikko</p>
+<p>⭐⭐⭐⭐⭐ "Luotettava liike" – Jari</p>
+<p>⭐⭐⭐⭐⭐ "Nopea kauppa" – Laura</p>
+</div>
+
+<!-- CONTACT -->
+<footer id="yhteys">
+<h2>Yhteystiedot</h2>
+<p>Arto Sipilä – 0400 525 376</p>
+<p>Ari Sipilä – 0400 394 474</p>
+<p>📍 Myllyojankatu 26, Salo</p>
+<p>📧 myynti@arisipila.fi</p>
+<p>Aukiolo: Ma–Pe 10–17</p>
+<p><a href="#" style="color:#e60000;">Facebook</a></p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/358400525376">💬</a>
+
+<script>
+function toggleMenu(){
+let m=document.getElementById("menu");
+m.style.right=(m.style.right==="0px")?"-260px":"0px";
+}
+function calc(){
+let p=price.value-down.value;
+let r=0.06/12;
+let m=months.value;
+let monthly=(p*r)/(1-Math.pow(1+r,-m));
+result.innerText="Kuukausierä: "+monthly.toFixed(2)+" €/kk";
+}
+</script>
+
+</body>
+</html>
